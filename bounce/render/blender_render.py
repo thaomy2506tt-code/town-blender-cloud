@@ -57,7 +57,17 @@ LOOK = bsets.look_for(SET_NAME, opt("--look", None) or data.get("look"))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE"
+import os as _os
+_engine = _os.environ.get("TOWN_ENGINE", "BLENDER_EEVEE")
+try:
+    scene.render.engine = _engine
+except TypeError:
+    scene.render.engine = "BLENDER_EEVEE_NEXT" if _engine == "BLENDER_EEVEE" else _engine
+if scene.render.engine == "BLENDER_WORKBENCH":      # fast preview on CPU-only machines
+    scene.display.shading.light = "STUDIO"
+    scene.display.shading.color_type = "TEXTURE"
+    scene.display.shading.show_shadows = True
+    scene.display.shading.show_cavity = True
 scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
