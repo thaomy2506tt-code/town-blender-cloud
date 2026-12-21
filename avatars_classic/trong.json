@@ -1,0 +1,19 @@
+{
+  "name": "trong",
+  "role": "trong",
+  "height": 1.2,
+  "body_colors": {
+    "head": "#D99B63",
+    "torso": "#D99B63",
+    "left_arm": "#D99B63",
+    "right_arm": "#D99B63",
+    "left_leg": "#D99B63",
+    "right_leg": "#D99B63"
+  },
+  "face": "assets/generated/faces/neutral.png",
+  "accessories": [
+    11111488248
+  ],
+  "shirt": 157847584,
+  "pants": 10270598376
+}
