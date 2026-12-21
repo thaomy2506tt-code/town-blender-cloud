@@ -15,6 +15,10 @@
   .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 14px 16px 28px; }
   a.btn { color: #fff; text-decoration: none; background: #2a2450; border: 1px solid #4d4485; border-radius: 10px; padding: 9px 14px; font-size: 13px; }
   .note { text-align: center; color: #8e88b8; font-size: 12px; padding: 0 16px 20px; }
+  .feed { max-width: 460px; margin: 0 auto 30px; background: #171335; border: 1px solid #322b63; border-radius: 12px; padding: 12px 16px; font-size: 12px; line-height: 1.6; }
+  .feed b { color: #ffd23f; display: block; margin-bottom: 6px; font-size: 13px; }
+  .feed div.e { color: #c9c3ef; }
+  .feed div.e span { color: #7d76ad; margin-right: 6px; }
 </style>
 </head>
 <body>
@@ -32,6 +36,7 @@
 </div>
 <div class="note" id="note">Trang tự cập nhật phim mới nhất sau mỗi lần render xong.</div>
 <div class="note" id="live" style="color:#ffd23f;font-weight:600"></div>
+<div class="feed" id="feed"><b>🎥 Nhật ký bro (live)</b><div class="e">Đang kết nối…</div></div>
 <script>
   const v = document.getElementById('v');
   v.addEventListener('loadedmetadata', () => {
@@ -51,8 +56,27 @@
       }
     } catch (e) {}
   }
+  async function pollFeed() {
+    try {
+      const ev = await (await fetch('activity.json?t=' + Date.now())).json();
+      const el = document.getElementById('feed');
+      el.innerHTML = '<b>🎥 Nhật ký bro (live)</b>' + ev.slice(-6).reverse()
+        .map(e => `<div class="e"><span>${e.t}</span>${e.text}</div>`).join('');
+      const run = await (await fetch('https://api.github.com/repos/thaomy2506tt-code/town-blender-cloud/actions/runs?per_page=1')).json();
+      const r = run.workflow_runs && run.workflow_runs[0];
+      if (r) {
+        const a = document.createElement('div');
+        a.className = 'e';
+        a.innerHTML = `<span>GH</span>workflow #${r.id}: <b style="display:inline">${r.status}${r.conclusion ? ' / ' + r.conclusion : ''}</b>`;
+        a.style.color = '#7dffb0';
+        el.appendChild(a);
+      }
+    } catch (e) {}
+  }
   setInterval(poll, 20000);
+  setInterval(pollFeed, 20000);
   poll();
+  pollFeed();
 </script>
 </body>
 </html>
