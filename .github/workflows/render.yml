@@ -81,27 +81,13 @@ jobs:
             python make_video.py voice "${{ inputs.clip }}" --target 107
           fi
 
-      - name: Render (live progress on GitHub Pages)
+      - name: Render
         env:
           ACTION: ${{ inputs.action }}
           CLIP: ${{ inputs.clip }}
           TOWN_ENGINE: ${{ inputs.engine == 'workbench' && 'BLENDER_WORKBENCH' || 'BLENDER_EEVEE' }}
           MUSIC_DB: "10.5"
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          (
-            while true; do
-              N=$(find bounce/clips -name '*.png' 2>/dev/null | wc -l)
-              IMG=$(find bounce/clips -name '*.png' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-)
-              if [ -n "$IMG" ]; then
-                python tools/live_publish.py --status rendering --frames "$N" --clip "$CLIP" --image "$IMG" || true
-              else
-                python tools/live_publish.py --status rendering --frames "$N" --clip "$CLIP" || true
-              fi
-              sleep 45
-            done
-          ) & LIVE=$!
-          trap 'kill $LIVE 2>/dev/null || true' EXIT
           if [ "$ACTION" = "demo_preview" ]; then
             timeout 9000 python make_video.py demo
           elif [ "$ACTION" = "preview" ]; then
@@ -109,9 +95,6 @@ jobs:
           else
             timeout 9000 python make_video.py final "$CLIP"
           fi
-          kill $LIVE 2>/dev/null || true
-          wait $LIVE 2>/dev/null || true
-          python tools/live_publish.py --status done --frames "$(find bounce/clips -name '*.png' 2>/dev/null | wc -l)" --clip "$CLIP" || true
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -132,6 +115,7 @@ jobs:
             cp "$SRC" docs/video/trong.mp4
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git pull --rebase origin main || true
             git add -f docs/video/trong.mp4
             if ! git diff --cached --quiet; then
               git commit -m "Update Blender video on Pages [skip ci]"
