@@ -71,6 +71,10 @@ jobs:
           [ -f settings.json ] || cp settings.example.json settings.json
           cat settings.json
 
+      - name: Make Vietnamese voice + word timings
+        if: inputs.action != 'demo_preview'
+        run: python make_video.py voice "${{ inputs.clip }}" --target 107
+
       - name: Render (live progress on GitHub Pages)
         env:
           ACTION: ${{ inputs.action }}
