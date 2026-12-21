@@ -29,6 +29,9 @@
 <div class="stage">
   <video id="v" controls playsinline poster="poster.png" src="video/trong.mp4"></video>
 </div>
+<div style="text-align:center;padding-top:10px">
+  <img id="livegif" alt="live Blender frames" style="display:none;width:min(100%,270px);border-radius:10px;border:1px solid #4d4485">
+</div>
 <div class="bar">
   <a class="btn" href="https://github.com/thaomy2506tt-code/town-blender-cloud/blob/main/bounce/clips/trong/plan.json" target="_blank" rel="noopener">📝 Kịch bản plan.json</a>
   <a class="btn" href="https://github.com/thaomy2506tt-code/town-blender-cloud/actions/workflows/render.yml" target="_blank" rel="noopener">▶️ Chạy render mới</a>
@@ -48,11 +51,15 @@
     try {
       const p = await (await fetch('video/progress.json?t=' + Date.now())).json();
       const el = document.getElementById('live');
+      const gif = document.getElementById('livegif');
       if (p.status === 'rendering') {
         el.textContent = `🔴 Đang render "${p.clip}" · ${p.frames} khung hình · cập nhật ${p.updated}`;
         v.poster = 'video/latest.png?t=' + Date.now();
+        gif.style.display = 'block';
+        gif.src = 'video/live.gif?t=' + Date.now();
       } else {
         el.textContent = '';
+        gif.style.display = 'none';
       }
     } catch (e) {}
   }
