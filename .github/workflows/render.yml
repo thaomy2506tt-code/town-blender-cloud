@@ -17,6 +17,14 @@ on:
         required: true
         default: "demo"
         type: string
+      engine:
+        description: "Workbench = nhanh (xem trước); EEVEE = đẹp hơn nhưng chậm"
+        required: true
+        default: "workbench"
+        type: choice
+        options:
+          - workbench
+          - eevee
 
 permissions:
   contents: write
@@ -67,6 +75,7 @@ jobs:
         env:
           ACTION: ${{ inputs.action }}
           CLIP: ${{ inputs.clip }}
+          TOWN_ENGINE: ${{ inputs.engine == 'workbench' && 'BLENDER_WORKBENCH' || 'BLENDER_EEVEE' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           (
