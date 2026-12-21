@@ -86,6 +86,7 @@ jobs:
           ACTION: ${{ inputs.action }}
           CLIP: ${{ inputs.clip }}
           TOWN_ENGINE: ${{ inputs.engine == 'workbench' && 'BLENDER_WORKBENCH' || 'BLENDER_EEVEE' }}
+          MUSIC_DB: "10.5"
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           (
