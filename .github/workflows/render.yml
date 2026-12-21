@@ -73,7 +73,13 @@ jobs:
 
       - name: Make Vietnamese voice + word timings
         if: inputs.action != 'demo_preview'
-        run: python make_video.py voice "${{ inputs.clip }}" --target 107
+        run: |
+          D="bounce/clips/${{ inputs.clip }}"
+          if [ -f "$D/timings.json" ] && [ -f "$D/audio/vo.wav" ]; then
+            echo "Voice and timings already uploaded; skipping cloud TTS (blocked on Actions)."
+          else
+            python make_video.py voice "${{ inputs.clip }}" --target 107
+          fi
 
       - name: Render (live progress on GitHub Pages)
         env:
