@@ -4,27 +4,27 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "demo_preview = bản demo 540x960; preview/final = render clip đã có trong bounce/clips/<tên>"
+        description: "preview = nhanh (540x960, 8 samples); final = 1080x1920; demo_preview = phim mẫu demo"
         required: true
-        default: "demo_preview"
+        default: "preview"
         type: choice
         options:
-          - demo_preview
           - preview
           - final
+          - demo_preview
       clip:
-        description: "Tên clip (chỉ dùng cho preview/final)"
+        description: "Tên clip trong bounce/clips/<tên>"
         required: true
-        default: "demo"
+        default: "trong"
         type: string
       engine:
-        description: "Workbench = nhanh (xem trước); EEVEE = đẹp hơn nhưng chậm"
+        description: "Workbench = nhanh (xám); EEVEE = đẹp (màu, đèn)"
         required: true
-        default: "workbench"
+        default: "eevee"
         type: choice
         options:
-          - workbench
           - eevee
+          - workbench
 
 permissions:
   contents: read
@@ -34,24 +34,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  render:
+  demo:
+    if: inputs.action == 'demo_preview'
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 120
     env:
       BLENDER: /home/runner/opt/blender-5.2.0-linux-x64/blender
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Cache Blender 5.2.0
         uses: actions/cache@v4
         with:
           path: ~/opt/blender-5.2.0-linux-x64
           key: blender-5.2.0-linux-x64
-
       - name: Install Blender, libraries and ffmpeg
         run: |
           sudo apt-get update -qq
@@ -62,49 +60,96 @@ jobs:
             tar -xf /tmp/blender.tar.xz -C ~/opt
           fi
           "$BLENDER" --version
-          ffmpeg -version | head -1
-
       - name: Install Python packages
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          [ -f settings.json ] || cp settings.example.json settings.json
-          cat settings.json
-
-      - name: Make Vietnamese voice + word timings
-        if: inputs.action != 'demo_preview'
-        run: |
-          D="bounce/clips/${{ inputs.clip }}"
-          if [ -f "$D/timings.json" ] && [ -f "$D/audio/vo.wav" ]; then
-            echo "Voice and timings already uploaded; skipping cloud TTS (blocked on Actions)."
-          else
-            python make_video.py voice "${{ inputs.clip }}" --target 107
-          fi
-
-      - name: Render
-        env:
-          ACTION: ${{ inputs.action }}
-          CLIP: ${{ inputs.clip }}
-          TOWN_ENGINE: ${{ inputs.engine == 'workbench' && 'BLENDER_WORKBENCH' || 'BLENDER_EEVEE' }}
-          MUSIC_DB: "10.5"
-          RENDER_RES: "480x854"
-          RENDER_SAMPLES: "6"
-        run: |
-          if [ "$ACTION" = "demo_preview" ]; then
-            timeout 9000 python make_video.py demo
-          elif [ "$ACTION" = "preview" ]; then
-            timeout 9000 python make_video.py preview "$CLIP"
-          else
-            timeout 9000 python make_video.py final "$CLIP"
-          fi
-
+        run: pip install -r requirements.txt
+      - name: Render demo
+        run: timeout 7000 python make_video.py demo
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: town-video-${{ inputs.action }}-${{ inputs.clip }}
+          name: town-video-demo
+          path: |
+            bounce/clips/demo/out.mp4
+            bounce/clips/demo/*.png
+          if-no-files-found: warn
+          retention-days: 3
+
+  shard:
+    if: inputs.action != 'demo_preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["0,1,2,3,4", "5,6,7,8", "9,10,11,12"]
+    env:
+      BLENDER: /home/runner/opt/blender-5.2.0-linux-x64/blender
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Blender 5.2.0
+        uses: actions/cache@v4
+        with:
+          path: ~/opt/blender-5.2.0-linux-x64
+          key: blender-5.2.0-linux-x64
+      - name: Install Blender, libraries and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxkbcommon0 libxrandr2 libxfixes3 libxxf86vm1 libsm6 libxrender1 libgl1 libegl1 libx11-6 libxext6 ffmpeg
+          if [ ! -x ~/opt/blender-5.2.0-linux-x64/blender ]; then
+            mkdir -p ~/opt
+            curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.0-linux-x64.tar.xz
+            tar -xf /tmp/blender.tar.xz -C ~/opt
+          fi
+          "$BLENDER" --version
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Render shard ${{ matrix.shard }}
+        env:
+          CLIP: ${{ inputs.clip }}
+          SEGS: ${{ matrix.shard }}
+          ENGINE: ${{ inputs.engine }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          export TOWN_ENGINE=$([ "$ENGINE" = "workbench" ] && echo BLENDER_WORKBENCH || echo BLENDER_EEVEE)
+          if [ "$ACTION" = "final" ]; then RES=1080x1920; SAMPLES=24; Q=final; else RES=540x960; SAMPLES=8; Q=preview; fi
+          for i in $(echo "$SEGS" | tr ',' ' '); do
+            echo "=== segment $i ==="
+            SEG=$i timeout 6000 python bounce/run.py "bounce/clips/$CLIP/story.py" --fps 24 --res $RES --samples $SAMPLES --quality $Q --sheet-only --out "bounce/clips/$CLIP/segs/$i" || exit 1
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segs-${{ strategy.job-index }}
+          path: bounce/clips/${{ inputs.clip }}/segs
+          retention-days: 1
+
+  post:
+    if: inputs.action != 'demo_preview'
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segs-*
+          path: bounce/clips/${{ inputs.clip }}
+          merge-multiple: true
+      - name: Join, caption, mix and encode
+        run: |
+          python bounce/tools/story_render.py "bounce/clips/${{ inputs.clip }}" --only-post --music-db 10.5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: town-video-final-${{ inputs.clip }}
           path: |
             bounce/clips/${{ inputs.clip }}/out.mp4
-            bounce/clips/${{ inputs.clip }}/*.png
-          if-no-files-found: warn
+            bounce/clips/${{ inputs.clip }}/sheet_*.jpg
+          if-no-files-found: error
           retention-days: 7
-
