@@ -65,4 +65,24 @@ progress = {"status": a.status, "frames": a.frames, "clip": a.clip, "updated": t
 put("docs/video/progress.json", json.dumps(progress).encode(), f"Live {a.status}: {a.frames} frames [skip ci]")
 if a.image and os.path.exists(a.image):
     put("docs/video/latest.png", open(a.image, "rb").read(), "Live frame [skip ci]")
+
+# Build a tiny animated GIF from the most recent rendered frames so the
+# GitHub Pages viewer shows Blender drawing the scene, not just one still.
+try:
+    import glob
+    from PIL import Image
+    frames = sorted(glob.glob("bounce/clips/**/*.png", recursive=True), key=os.path.getmtime)[-10:]
+    frames = [f for f in frames if os.path.getsize(f) > 2000]
+    if len(frames) >= 3:
+        ims = []
+        for f in frames:
+            im = Image.open(f).convert("RGB")
+            im.thumbnail((270, 480))
+            ims.append(im.copy())
+        gif = "/tmp/live.gif"
+        ims[0].save(gif, save_all=True, append_images=ims[1:], duration=220, loop=0, optimize=True)
+        put("docs/video/live.gif", open(gif, "rb").read(), f"Live animation: {len(ims)} frames [skip ci]")
+        print("published GIF with", len(ims), "frames", flush=True)
+except Exception as e:
+    print("GIF skipped:", type(e).__name__, e, flush=True)
 print("published", progress, flush=True)
