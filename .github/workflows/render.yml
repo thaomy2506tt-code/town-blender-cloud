@@ -1,0 +1,87 @@
+name: Render Town Blender
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "demo_preview = bản demo 540x960; preview/final = render clip đã có trong bounce/clips/<tên>"
+        required: true
+        default: "demo_preview"
+        type: choice
+        options:
+          - demo_preview
+          - preview
+          - final
+      clip:
+        description: "Tên clip (chỉ dùng cho preview/final)"
+        required: true
+        default: "demo"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-town-video
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      BLENDER: /home/runner/opt/blender-5.2.0-linux-x64/blender
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Blender 5.2.0
+        uses: actions/cache@v4
+        with:
+          path: ~/opt/blender-5.2.0-linux-x64
+          key: blender-5.2.0-linux-x64
+
+      - name: Install Blender, libraries and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxkbcommon0 libxrandr2 libxfixes3 libxxf86vm1 libsm6 libxrender1 libgl1 libegl1 libx11-6 libxext6 ffmpeg
+          if [ ! -x ~/opt/blender-5.2.0-linux-x64/blender ]; then
+            mkdir -p ~/opt
+            curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.0-linux-x64.tar.xz
+            tar -xf /tmp/blender.tar.xz -C ~/opt
+          fi
+          "$BLENDER" --version
+          ffmpeg -version | head -1
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          [ -f settings.json ] || cp settings.example.json settings.json
+          cat settings.json
+
+      - name: Render
+        env:
+          ACTION: ${{ inputs.action }}
+          CLIP: ${{ inputs.clip }}
+        run: |
+          if [ "$ACTION" = "demo_preview" ]; then
+            timeout 9000 python make_video.py demo
+          elif [ "$ACTION" = "preview" ]; then
+            timeout 9000 python make_video.py preview "$CLIP"
+          else
+            timeout 9000 python make_video.py final "$CLIP"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: town-video-${{ inputs.action }}-${{ inputs.clip }}
+          path: |
+            bounce/clips/${{ inputs.clip }}/out.mp4
+            bounce/clips/${{ inputs.clip }}/*.png
+          if-no-files-found: warn
+          retention-days: 7
