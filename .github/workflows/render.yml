@@ -27,7 +27,7 @@ on:
           - eevee
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: render-town-video
@@ -106,19 +106,3 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Publish video to GitHub Pages
-        if: always()
-        run: |
-          SRC="bounce/clips/${{ inputs.clip }}/out.mp4"
-          if [ -f "$SRC" ]; then
-            mkdir -p docs/video
-            cp "$SRC" docs/video/trong.mp4
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git pull --rebase origin main || true
-            git add -f docs/video/trong.mp4
-            if ! git diff --cached --quiet; then
-              git commit -m "Update Blender video on Pages [skip ci]"
-              git push origin HEAD:main
-            fi
-          fi
