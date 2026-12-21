@@ -15,75 +15,21 @@
   .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 14px 16px 28px; }
   a.btn { color: #fff; text-decoration: none; background: #2a2450; border: 1px solid #4d4485; border-radius: 10px; padding: 9px 14px; font-size: 13px; }
   .note { text-align: center; color: #8e88b8; font-size: 12px; padding: 0 16px 20px; }
-  .feed { max-width: 460px; margin: 0 auto 30px; background: #171335; border: 1px solid #322b63; border-radius: 12px; padding: 12px 16px; font-size: 12px; line-height: 1.6; }
-  .feed b { color: #ffd23f; display: block; margin-bottom: 6px; font-size: 13px; }
-  .feed div.e { color: #c9c3ef; }
-  .feed div.e span { color: #7d76ad; margin-right: 6px; }
 </style>
 </head>
 <body>
 <header>
   <h1>Phim "Ở thị trấn này…" — bản Blender</h1>
-  <div class="sub">Nhân vật riêng: áo quần, tóc, mặt đổi cảm xúc, giày — render bằng Blender</div>
+  <div class="sub">Nhân vật riêng · giọng Việt · nhạc nền 30% · 2 phút 3 giây</div>
 </header>
 <div class="stage">
-  <video id="v" controls playsinline poster="poster.png" src="video/trong.mp4"></video>
-</div>
-<div style="text-align:center;padding-top:10px">
-  <img id="livegif" alt="live Blender frames" style="display:none;width:min(100%,270px);border-radius:10px;border:1px solid #4d4485">
+  <video controls playsinline poster="poster.png" src="video/trong.mp4"></video>
 </div>
 <div class="bar">
   <a class="btn" href="https://github.com/thaomy2506tt-code/town-blender-cloud/blob/main/bounce/clips/trong/plan.json" target="_blank" rel="noopener">📝 Kịch bản plan.json</a>
   <a class="btn" href="https://github.com/thaomy2506tt-code/town-blender-cloud/actions/workflows/render.yml" target="_blank" rel="noopener">▶️ Chạy render mới</a>
   <a class="btn" href="video/trong.mp4" target="_blank" rel="noopener">⬇️ Tải MP4</a>
 </div>
-<div class="note" id="note">Trang tự cập nhật phim mới nhất sau mỗi lần render xong.</div>
-<div class="note" id="live" style="color:#ffd23f;font-weight:600"></div>
-<div class="feed" id="feed"><b>🎥 Nhật ký bro (live)</b><div class="e">Đang kết nối…</div></div>
-<script>
-  const v = document.getElementById('v');
-  v.addEventListener('loadedmetadata', () => {
-    const s = Math.round(v.duration);
-    document.getElementById('note').textContent =
-      `Đang phát: trong.mp4 · ${Math.floor(s/60)} phút ${String(s%60).padStart(2,'0')} giây`;
-  });
-  async function poll() {
-    try {
-      const p = await (await fetch('video/progress.json?t=' + Date.now())).json();
-      const el = document.getElementById('live');
-      const gif = document.getElementById('livegif');
-      if (p.status === 'rendering') {
-        el.textContent = `🔴 Đang render "${p.clip}" · ${p.frames} khung hình · cập nhật ${p.updated}`;
-        v.poster = 'video/latest.png?t=' + Date.now();
-        gif.style.display = 'block';
-        gif.src = 'video/live.gif?t=' + Date.now();
-      } else {
-        el.textContent = '';
-        gif.style.display = 'none';
-      }
-    } catch (e) {}
-  }
-  async function pollFeed() {
-    try {
-      const ev = await (await fetch('activity.json?t=' + Date.now())).json();
-      const el = document.getElementById('feed');
-      el.innerHTML = '<b>🎥 Nhật ký bro (live)</b>' + ev.slice(-6).reverse()
-        .map(e => `<div class="e"><span>${e.t}</span>${e.text}</div>`).join('');
-      const run = await (await fetch('https://api.github.com/repos/thaomy2506tt-code/town-blender-cloud/actions/runs?per_page=1')).json();
-      const r = run.workflow_runs && run.workflow_runs[0];
-      if (r) {
-        const a = document.createElement('div');
-        a.className = 'e';
-        a.innerHTML = `<span>GH</span>workflow #${r.id}: <b style="display:inline">${r.status}${r.conclusion ? ' / ' + r.conclusion : ''}</b>`;
-        a.style.color = '#7dffb0';
-        el.appendChild(a);
-      }
-    } catch (e) {}
-  }
-  setInterval(poll, 20000);
-  setInterval(pollFeed, 20000);
-  poll();
-  pollFeed();
-</script>
+<div class="note">Phim mới tự thay trên trang sau mỗi lần render xong.</div>
 </body>
 </html>
