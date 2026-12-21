@@ -1,0 +1,21 @@
+{
+ "cast": {"vendor": "vendor", "trong": "trong"},
+ "beats": [
+  {"text": "Dem nay cho mo, rau muong mot dong.", "set": "night_market",
+   "place": {"vendor": [-2, 0.5, 160], "trong": [3, -1.5, 20]},
+   "do": [{"who": "vendor", "do": "wave", "at": "w0"},
+          {"who": "trong", "do": "walk", "to": [0, 1], "at": "w2"},
+          {"who": "trong", "do": "face", "face": "wow", "at": "w5"}],
+   "life": [2, 1]},
+  {"text": "Ca chua hai dong, hanh mot dong.", "set": "night_market",
+   "place": {"vendor": [-2, 0.5, 160], "trong": [1, -0.5, 30]},
+   "do": [{"who": "vendor", "do": "point", "at": "w1"},
+          {"who": "trong", "do": "face", "face": "happy", "at": "w4"}],
+   "life": [2, 1]},
+  {"text": "Nhung dem nay khong ai mua ca.", "set": "night_market",
+   "place": {"vendor": [-2, 0.5, 160], "trong": [2, -2, 40]},
+   "do": [{"who": "vendor", "do": "face", "face": "sad", "at": "w2"},
+          {"who": "trong", "do": "nod", "at": "w4"}],
+   "life": [2, 1]}
+ ]
+}
