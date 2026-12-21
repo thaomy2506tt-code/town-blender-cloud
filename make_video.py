@@ -188,7 +188,11 @@ def cmd_check(a):
 
 
 def _render(a, extra):
+    import os
     d = clip_dir(a.name)
+    extra = list(extra)
+    if os.environ.get("MUSIC_DB"):
+        extra += ["--music-db", os.environ["MUSIC_DB"]]
     subprocess.run([sys.executable, os.path.join(B, "tools", "story_render.py"), d] + extra, check=True)
 
 
