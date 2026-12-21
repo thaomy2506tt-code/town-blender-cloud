@@ -31,6 +31,7 @@
   <a class="btn" href="video/trong.mp4" target="_blank" rel="noopener">⬇️ Tải MP4</a>
 </div>
 <div class="note" id="note">Trang tự cập nhật phim mới nhất sau mỗi lần render xong.</div>
+<div class="note" id="live" style="color:#ffd23f;font-weight:600"></div>
 <script>
   const v = document.getElementById('v');
   v.addEventListener('loadedmetadata', () => {
@@ -38,6 +39,20 @@
     document.getElementById('note').textContent =
       `Đang phát: trong.mp4 · ${Math.floor(s/60)} phút ${String(s%60).padStart(2,'0')} giây`;
   });
+  async function poll() {
+    try {
+      const p = await (await fetch('video/progress.json?t=' + Date.now())).json();
+      const el = document.getElementById('live');
+      if (p.status === 'rendering') {
+        el.textContent = `🔴 Đang render "${p.clip}" · ${p.frames} khung hình · cập nhật ${p.updated}`;
+        v.poster = 'video/latest.png?t=' + Date.now();
+      } else {
+        el.textContent = '';
+      }
+    } catch (e) {}
+  }
+  setInterval(poll, 20000);
+  poll();
 </script>
 </body>
 </html>
