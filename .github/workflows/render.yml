@@ -36,7 +36,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     env:
       BLENDER: /home/runner/opt/blender-5.2.0-linux-x64/blender
     steps:
@@ -87,6 +87,8 @@ jobs:
           CLIP: ${{ inputs.clip }}
           TOWN_ENGINE: ${{ inputs.engine == 'workbench' && 'BLENDER_WORKBENCH' || 'BLENDER_EEVEE' }}
           MUSIC_DB: "10.5"
+          RENDER_RES: "480x854"
+          RENDER_SAMPLES: "6"
         run: |
           if [ "$ACTION" = "demo_preview" ]; then
             timeout 9000 python make_video.py demo
