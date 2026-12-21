@@ -1,0 +1,9 @@
+{
+  "use": "vietnamese night street market, food stall, produce, price board",
+  "look": "night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-10, -4, 10, 4],
+  "lanes": [[-30, -3.0, 30, -3.0], [-30, 3.5, 30, 3.5]],
+  "spots": [[-12, -2, 30], [12, -2, -30], [-8, -4, -25], [8, -4, 25]]
+}
