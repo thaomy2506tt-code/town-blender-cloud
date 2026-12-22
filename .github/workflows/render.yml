@@ -18,6 +18,11 @@ on:
         required: false
         default: ""
         type: string
+      shards:
+        description: "Số máy render song song (mặc định 8; tối đa bằng số cảnh)"
+        required: false
+        default: "8"
+        type: string
       clip:
         description: "Tên clip trong bounce/clips/<tên>"
         required: true
@@ -80,14 +85,41 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
+  plan:
+    if: inputs.action != 'demo_preview' && inputs.action != 'post_only'
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.split.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: split
+        env:
+          SHARDS: ${{ inputs.shards }}
+          CLIP: ${{ inputs.clip }}
+        run: |
+          python3 - << 'PY' >> "$GITHUB_OUTPUT"
+          import importlib.util, json, os
+          path = f"bounce/clips/{os.environ['CLIP']}/story.py"
+          spec = importlib.util.spec_from_file_location("story", path)
+          m = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          n = len(m.SEGMENTS)
+          k = max(1, min(int(os.environ["SHARDS"]), n))
+          size = -(-n // k)
+          groups = [",".join(str(i) for i in range(a, min(a + size, n))) for a in range(0, n, size)]
+          print(f"segments={n}")
+          print("shards=" + json.dumps(groups))
+          PY
+
   shard:
     if: inputs.action != 'demo_preview' && inputs.action != 'post_only'
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        shard: ["0,1,2", "3,4,5", "6,7,8", "9,10", "11,12"]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:
       BLENDER: /home/runner/opt/blender-5.2.0-linux-x64/blender
     steps:
