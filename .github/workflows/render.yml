@@ -116,8 +116,12 @@ jobs:
           if bad:
               raise SystemExit(f"bad segments {bad} (clip has {n})")
           k = max(1, min(int(os.environ["SHARDS"]), len(idx)))
-          size = -(-len(idx) // k)
-          groups = [",".join(idx[a:a + size]) for a in range(0, len(idx), size)]
+          base, extra = divmod(len(idx), k)
+          groups, p = [], 0
+          for j in range(k):
+              sz = base + (1 if j < extra else 0)
+              groups.append(",".join(idx[p:p + sz]))
+              p += sz
           print(f"segments={n} rendering={len(idx)}")
           print("shards=" + json.dumps(groups))
           PY
