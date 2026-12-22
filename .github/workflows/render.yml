@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "preview = nhanh (540x960, 8 samples); final = 1080x1920; demo_preview = phim mẫu demo"
+        description: "preview = nhanh (540x960, 8 samples); final = 1080x1920; demo_preview = phim mẫu demo; post_only = ghép lại từ artifact của run trước (cần source_run)"
         required: true
         default: "preview"
         type: choice
@@ -12,6 +12,12 @@ on:
           - preview
           - final
           - demo_preview
+          - post_only
+      source_run:
+        description: "Chỉ dùng khi action=post_only: run ID có sẵn các artifact segs-*"
+        required: false
+        default: ""
+        type: string
       clip:
         description: "Tên clip trong bounce/clips/<tên>"
         required: true
@@ -75,7 +81,7 @@ jobs:
           retention-days: 3
 
   shard:
-    if: inputs.action != 'demo_preview'
+    if: inputs.action != 'demo_preview' && inputs.action != 'post_only'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -126,7 +132,7 @@ jobs:
           retention-days: 1
 
   post:
-    if: inputs.action != 'demo_preview'
+    if: always() && inputs.action != 'demo_preview'
     needs: shard
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -138,10 +144,26 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
+        if: inputs.action != 'post_only'
         with:
           pattern: segs-*
-          path: bounce/clips/${{ inputs.clip }}
+          path: bounce/clips/${{ inputs.clip }}/segs
           merge-multiple: true
+      - name: Download segs from previous run
+        if: inputs.action == 'post_only'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for a in $(gh api "repos/${{ github.repository }}/actions/runs/${{ inputs.source_run }}/artifacts" --jq '.artifacts[].name' | grep '^segs-'); do
+            echo "downloading $a"
+            gh run download "${{ inputs.source_run }}" -n "$a" -D "bounce/clips/${{ inputs.clip }}/segs"
+          done
+      - name: Normalize segs layout
+        run: |
+          cd "bounce/clips/${{ inputs.clip }}"
+          if [ -d segs/segs ]; then mv segs/segs/* segs/ && rmdir segs/segs; fi
+          if [ -d 0 ]; then mkdir -p segs_tmp && mv [0-9]* segs_tmp/ && mv segs_tmp segs; fi
+          echo "segments:"; ls segs
       - name: Join, caption, mix and encode
         run: |
           python bounce/tools/story_render.py "bounce/clips/${{ inputs.clip }}" --only-post --music-db 10.5
