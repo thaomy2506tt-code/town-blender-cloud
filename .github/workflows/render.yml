@@ -175,6 +175,8 @@ jobs:
           python-version: "3.12"
       - name: Install Python packages
         run: pip install -r requirements.txt
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
         if: inputs.action != 'post_only'
         with:
