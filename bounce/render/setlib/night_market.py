@@ -14,8 +14,15 @@ def build(rng, lk):
     ground = _noise_mat("nm_ground", "#3c4147", "#565c62", scale=34.0, rough=0.85, bump=0.1)
     plane("nm_ground", -900, -900, 900, 900, 0.0, ground)
 
-    wood = mat("nm_wood", "#7a4a2c", 0.75)
-    darkwood = mat("nm_darkwood", "#4a2e1c", 0.8)
+    # deep night sky behind everything: warm characters read against a cool field
+    sky = emit_mat("nm_sky", "#1c2e55", 0.85)
+    S0 = Batch("nm_sky")
+    S0.box((0, -18, 26), (120, 0.4, 52), sky)
+    S0.build()
+
+    wood = mat("nm_wood", "#3d5566", 0.75)          # cool blue-green stall: contrast for warm actors
+    darkwood = mat("nm_darkwood", "#243440", 0.8)
+    crate = mat("nm_crate", "#6b4226", 0.8)         # produce crates stay warm wood
     red = mat("nm_red", "#d92b2b", 0.6)
     white = mat("nm_white", "#f4f1e8", 0.6)
     green = mat("nm_green", "#3f9c46", 0.7)
@@ -42,13 +49,13 @@ def build(rng, lk):
     B.box((0, -8.86, 6.2), (11.2, 0.16, 4.6), wood)
     # crates of produce on the counter
     for k, (x, col) in enumerate(((-5.2, green), (-2.6, orange), (2.6, green), (5.2, orange))):
-        B.box((x, -7.5, 7.6), (2.2, 1.6, 1.5), darkwood)
+        B.box((x, -7.5, 7.6), (2.2, 1.6, 1.5), crate)
         for j in range(6):
             a = j / 6 * math.tau
             B.cone((x + 0.55 * math.cos(a), -7.5 + 0.35 * math.sin(a), 8.35),
                    0.28, 0.12, 0.75, col, sides=7, rot=a)
     # a spare crate on the ground, clear of the stage centre
-    B.box((-9.5, -5.5, 1.0), (2.6, 2.2, 2.0), darkwood)
+    B.box((-9.5, -5.5, 1.0), (2.6, 2.2, 2.0), crate)
     B.build()
 
     K.text("RAU MUONG 1 DONG\nCA CHUA 2 DONG\nHANH 1 DONG", (0, -8.7, 6.4), 1.0, "#f2f2e8", emit=0.0)
