@@ -67,7 +67,7 @@ def build(rng, lk):
         B.box((x, -13.85, 3.2), (3.0, 0.1, 2.4), glow_win)      # lit window
         B.box((x, -13.85, 8.6), (3.0, 0.1, 2.0), glow_win)
         B.box((x, -13.2, 10.4), (8.6, 1.8, 0.35), red if k % 2 else white)   # small awning
-    B.box((0, -11.5, 0.1), (80, 3.0, 0.2), concrete_mat("nm_walk", "#8b939c", rough=0.9))   # sidewalk
+    B.box((0, -11.5, 0.1), (80, 3.0, 0.2), concrete_mat("nm_walk", "#8b939c"))   # sidewalk
     # street furniture
     for x in (-10.0, 0.0, 10.0):
         B.box((x, -6.2, 0.6), (0.25, 0.25, 1.2), darkwood)      # bollards
