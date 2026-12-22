@@ -13,10 +13,10 @@
  },
  "beats": [
   {
-   "text": "Ở thị trấn này, ai sinh ra cũng được đội một chiếc vương miện. Em bé vừa lọt lòng, vương miện đã chờ sẵn trên đầu. Ngay cả con chó trong thị trấn cũng có vương miện riêng.",
+   "text": "Ở thị trấn này, ai sinh ra cũng được đội một chiếc vương miện.",
    "set": "night_market",
    "place": {
-    "mia": [
+    "pip": [
      0.5,
      -1.2,
      0
@@ -44,22 +44,1200 @@
      "at": "w2"
     },
     {
+     "who": "pip",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w8",
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      4.9
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    },
+    {
+     "name": "noi_de",
+     "pos": [
+      0.5,
+      -1.2,
+      0.2
+     ],
+     "size": [
+      2.8,
+      1.9,
+      0.4
+     ],
+     "color": "#8a5a2b"
+    },
+    {
+     "name": "noi_sau",
+     "pos": [
+      0.5,
+      -2.2,
+      0.5
+     ],
+     "size": [
+      2.8,
+      0.12,
+      1.5
+     ],
+     "color": "#a06a35"
+    },
+    {
+     "name": "noi_trai",
+     "pos": [
+      -0.8999999999999999,
+      -1.2,
+      0.5
+     ],
+     "size": [
+      0.12,
+      1.9,
+      1.4
+     ],
+     "color": "#a06a35"
+    },
+    {
+     "name": "noi_phai",
+     "pos": [
+      1.9,
+      -1.2,
+      0.5
+     ],
+     "size": [
+      0.12,
+      1.9,
+      1.4
+     ],
+     "color": "#a06a35"
+    }
+   ]
+  },
+  {
+   "text": "Em bé vừa lọt lòng, vương miện đã chờ sẵn trên đầu.",
+   "set": "night_market",
+   "place": {
+    "pip": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      4.9
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    },
+    {
+     "name": "noi_de",
+     "pos": [
+      0.5,
+      -1.2,
+      0.2
+     ],
+     "size": [
+      2.8,
+      1.9,
+      0.4
+     ],
+     "color": "#8a5a2b"
+    },
+    {
+     "name": "noi_sau",
+     "pos": [
+      0.5,
+      -2.2,
+      0.5
+     ],
+     "size": [
+      2.8,
+      0.12,
+      1.5
+     ],
+     "color": "#a06a35"
+    },
+    {
+     "name": "noi_trai",
+     "pos": [
+      -0.8999999999999999,
+      -1.2,
+      0.5
+     ],
+     "size": [
+      0.12,
+      1.9,
+      1.4
+     ],
+     "color": "#a06a35"
+    },
+    {
+     "name": "noi_phai",
+     "pos": [
+      1.9,
+      -1.2,
+      0.5
+     ],
+     "size": [
+      0.12,
+      1.9,
+      1.4
+     ],
+     "color": "#a06a35"
+    }
+   ]
+  },
+  {
+   "text": "Ngay cả con chó trong thị trấn cũng có vương miện riêng.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.3
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Chưa có vương miện, bạn không được vào trường, không được đi làm.",
+   "set": "night_market",
+   "place": {
+    "lily": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      6.2
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ]
+  },
+  {
+   "text": "Cửa hàng, xe buýt, rạp phim đều treo biển: Cấm đầu trần.",
+   "set": "night_market",
+   "place": {
+    "mia": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
      "who": "mia",
-     "do": "jump",
-     "h": 2,
+     "do": "give",
+     "at": "w1",
+     "to": "trong"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Thị trưởng có hẳn ba chiếc, thay nhau mỗi ngày trong tuần.",
+   "set": "night_market",
+   "place": {
+    "mayor": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "point",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Nhưng tôi sinh ra trong một đêm mưa, và đầu tôi trống trơn.",
+   "set": "night_market",
+   "place": {
+    "pip": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "give",
+     "at": "w1",
+     "to": "trong"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "noi_de",
+     "pos": [
+      0.5,
+      -1.2,
+      0.2
+     ],
+     "size": [
+      2.8,
+      1.9,
+      0.4
+     ],
+     "color": "#8a5a2b"
+    },
+    {
+     "name": "noi_sau",
+     "pos": [
+      0.5,
+      -2.2,
+      0.5
+     ],
+     "size": [
+      2.8,
+      0.12,
+      1.5
+     ],
+     "color": "#a06a35"
+    },
+    {
+     "name": "noi_trai",
+     "pos": [
+      -0.8999999999999999,
+      -1.2,
+      0.5
+     ],
+     "size": [
+      0.12,
+      1.9,
+      1.4
+     ],
+     "color": "#a06a35"
+    },
+    {
+     "name": "noi_phai",
+     "pos": [
+      1.9,
+      -1.2,
+      0.5
+     ],
+     "size": [
+      0.12,
+      1.9,
+      1.4
+     ],
+     "color": "#a06a35"
+    }
+   ]
+  },
+  {
+   "text": "Mẹ nhìn tôi, bà lặng lẽ đặt tên tôi là Trống.",
+   "set": "night_market",
+   "place": {
+    "mom": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w6",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Trẻ con gọi tôi là Trống Suốt, vì đầu tôi chẳng có gì.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Ở thị trấn này, đầu trần là điều đáng xấu hổ nhất.",
+   "set": "night_market",
+   "place": {
+    "ben": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "eat",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Tôi đi học, ngồi cuối lớp, đội chiếc mũ rách của bà.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "face",
+     "face": "happy",
      "at": "w1"
     },
     {
      "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w15"
+     "do": "sit",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
     },
     {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Thầy giáo không dám gọi tôi trả bài, sợ cả lớp cười.",
+   "set": "night_market",
+   "place": {
+    "teacher": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "teacher",
+     "do": "sit",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "teacher",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Lớn lên, tôi xin việc quét đường, vì không ai thuê đầu trần.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
      "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w27"
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Mỗi sáng, con chó nhà hàng xóm lại chạy theo tôi, kêu gâu gâu.",
+   "set": "night_market",
+   "place": {
+    "ben": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "hug",
+     "at": "w1",
+     "to": "trong"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w8",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Nó có vương miện vàng, còn tôi có chiếc chổi cũ.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w6",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.3
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Người ta bảo, chỉ cần có vương miện, đời sẽ khác ngay.",
+   "set": "night_market",
+   "place": {
+    "lily": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "sleep",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      6.2
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ]
+  },
+  {
+   "text": "Cách đầu tiên: tôi dành dụm tiền mua một chiếc vương miện nhỏ.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.3
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ]
+  },
+  {
+   "text": "Chủ tiệm lắc đầu: Tiệm chỉ bán cho người đã có vương miện.",
+   "set": "night_market",
+   "place": {
+    "ben": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "sleep",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.9
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Cách thứ hai: tôi làm một chiếc vương miện bằng giấy bìa cứng.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.3
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ]
+  },
+  {
+   "text": "Tôi đội thử trước gương, đẹp lung linh như thật.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w6",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Hôm sau mưa lớn, vương miện giấy mềm oặt và rơi xuống vũng nước.",
+   "set": "night_market",
+   "place": {
+    "mia": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "nod",
+     "at": "w1"
     }
    ],
    "life": [
@@ -80,204 +1258,22 @@
      "size": "medium",
      "height": "chest",
      "az": -22
-    },
-    {
-     "at": "w15",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w21",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w27",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w33",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    }
-   ]
-  },
-  {
-   "text": "Chưa có vương miện, bạn không được vào trường, không được đi làm. Cửa hàng, xe buýt, rạp phim đều treo biển: Cấm đầu trần. Thị trưởng có hẳn ba chiếc, thay nhau mỗi ngày trong tuần.",
-   "set": "night_market",
-   "place": {
-    "lily": [
-     0.5,
-     -1.2,
-     0
-    ],
-    "mia": [
-     -2.8,
-     -3.8,
-     0
-    ],
-    "mayor": [
-     3.2,
-     -3.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "lily",
-     "do": "jump",
-     "h": 2,
-     "at": "w1"
-    },
-    {
-     "who": "mia",
-     "do": "give",
-     "at": "w14",
-     "to": "lily"
-    },
-    {
-     "who": "mayor",
-     "do": "point",
-     "at": "w26"
     }
    ],
-   "life": [
-    1,
-    1
-   ],
-   "shots": [
+   "props": [
     {
-     "at": "w1",
-     "on": "lily",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w7",
-     "on": "lily",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    },
-    {
-     "at": "w14",
-     "on": "mia",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w20",
-     "on": "mia",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w26",
-     "on": "mayor",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w32",
-     "on": "mayor",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    }
-   ]
-  },
-  {
-   "text": "Nhưng tôi sinh ra trong một đêm mưa, và đầu tôi trống trơn. Mẹ nhìn tôi, bà lặng lẽ đặt tên tôi là Trống. Trẻ con gọi tôi là Trống Suốt, vì đầu tôi chẳng có gì.",
-   "set": "night_market",
-   "place": {
-    "trong": [
-     0.5,
-     -1.2,
-     0
-    ],
-    "mom": [
-     -2.8,
-     -3.8,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "trong",
-     "do": "give",
-     "at": "w1",
-     "to": "mom"
-    },
-    {
-     "who": "mom",
-     "do": "wave",
-     "at": "w14"
-    },
-    {
-     "who": "trong",
-     "do": "wave",
-     "at": "w25"
-    }
-   ],
-   "life": [
-    1,
-    1
-   ],
-   "shots": [
-    {
-     "at": "w1",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w7",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    },
-    {
-     "at": "w14",
-     "on": "mom",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w19",
-     "on": "mom",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w25",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w31",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      6.2
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
     }
    ],
    "sfx": [
@@ -289,312 +1285,20 @@
    ]
   },
   {
-   "text": "Ở thị trấn này, đầu trần là điều đáng xấu hổ nhất. Tôi đi học, ngồi cuối lớp, đội chiếc mũ rách của bà. Thầy giáo không dám gọi tôi trả bài, sợ cả lớp cười.",
-   "set": "night_market",
-   "place": {
-    "ben": [
-     0.5,
-     -1.2,
-     0
-    ],
-    "trong": [
-     -2.8,
-     -3.8,
-     0
-    ],
-    "teacher": [
-     3.2,
-     -3.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "ben",
-     "do": "eat",
-     "at": "w1"
-    },
-    {
-     "who": "trong",
-     "do": "face",
-     "face": "happy",
-     "at": "w13"
-    },
-    {
-     "who": "trong",
-     "do": "sit",
-     "at": "w13"
-    },
-    {
-     "who": "teacher",
-     "do": "face",
-     "face": "happy",
-     "at": "w25"
-    },
-    {
-     "who": "teacher",
-     "do": "sit",
-     "at": "w25"
-    }
-   ],
-   "life": [
-    1,
-    1
-   ],
-   "shots": [
-    {
-     "at": "w1",
-     "on": "ben",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w7",
-     "on": "ben",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    },
-    {
-     "at": "w13",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w19",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w25",
-     "on": "teacher",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w31",
-     "on": "teacher",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    }
-   ]
-  },
-  {
-   "text": "Lớn lên, tôi xin việc quét đường, vì không ai thuê đầu trần. Mỗi sáng, con chó nhà hàng xóm lại chạy theo tôi, kêu gâu gâu. Nó có vương miện vàng, còn tôi có chiếc chổi cũ.",
+   "text": "Cách thứ ba: tôi mượn vương miện của con chó một lúc.",
    "set": "night_market",
    "place": {
     "trong": [
      0.5,
      -1.2,
      0
-    ],
-    "ben": [
-     -2.8,
-     -3.8,
-     0
     ]
    },
    "do": [
-    {
-     "who": "trong",
-     "do": "wave",
-     "at": "w1"
-    },
-    {
-     "who": "ben",
-     "do": "hug",
-     "at": "w14",
-     "to": "trong"
-    },
-    {
-     "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w28"
-    }
-   ],
-   "life": [
-    1,
-    1
-   ],
-   "shots": [
-    {
-     "at": "w1",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w7",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    },
-    {
-     "at": "w14",
-     "on": "ben",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w21",
-     "on": "ben",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w28",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w33",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    }
-   ]
-  },
-  {
-   "text": "Người ta bảo, chỉ cần có vương miện, đời sẽ khác ngay. Cách đầu tiên: tôi dành dụm tiền mua một chiếc vương miện nhỏ. Chủ tiệm lắc đầu: Tiệm chỉ bán cho người đã có vương miện.",
-   "set": "night_market",
-   "place": {
-    "lily": [
-     0.5,
-     -1.2,
-     0
-    ],
-    "trong": [
-     -2.8,
-     -3.8,
-     0
-    ],
-    "ben": [
-     3.2,
-     -3.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "lily",
-     "do": "sleep",
-     "at": "w1"
-    },
-    {
-     "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w13"
-    },
-    {
-     "who": "ben",
-     "do": "sleep",
-     "at": "w26"
-    }
-   ],
-   "life": [
-    1,
-    1
-   ],
-   "shots": [
-    {
-     "at": "w1",
-     "on": "lily",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w7",
-     "on": "lily",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    },
-    {
-     "at": "w13",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w19",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w26",
-     "on": "ben",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w32",
-     "on": "ben",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    }
-   ],
-   "sfx": [
-    [
-     "sparkle",
-     "w0",
-     0.6
-    ]
-   ]
-  },
-  {
-   "text": "Cách thứ hai: tôi làm một chiếc vương miện bằng giấy bìa cứng. Tôi đội thử trước gương, đẹp lung linh như thật. Hôm sau mưa lớn, vương miện giấy mềm oặt và rơi xuống vũng nước.",
-   "set": "night_market",
-   "place": {
-    "trong": [
-     0.5,
-     -1.2,
-     0
-    ],
-    "mia": [
-     -2.8,
-     -3.8,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w1"
-    },
     {
      "who": "trong",
      "do": "nod",
-     "at": "w14"
-    },
-    {
-     "who": "mia",
-     "do": "jump",
-     "h": 2,
-     "at": "w24"
+     "at": "w1"
     }
    ],
    "life": [
@@ -615,69 +1319,45 @@
      "size": "medium",
      "height": "chest",
      "az": -22
-    },
+    }
+   ],
+   "props": [
     {
-     "at": "w14",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w19",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w24",
-     "on": "mia",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w31",
-     "on": "mia",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.3
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
     }
    ]
   },
   {
-   "text": "Cách thứ ba: tôi mượn vương miện của con chó một lúc. Con chó rượt tôi chạy quanh ba con phố, kêu gâu gâu inh ỏi. Cả thị trấn đứng xem, từ trẻ con tới cụ già đội vương miện.",
+   "text": "Con chó rượt tôi chạy quanh ba con phố, kêu gâu gâu inh ỏi.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "grandma": [
      0.5,
      -1.2,
      0
     ],
-    "grandma": [
+    "trong": [
      -2.8,
      -3.8,
      0
     ]
    },
    "do": [
-    {
-     "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w1"
-    },
     {
      "who": "grandma",
      "do": "hop",
-     "at": "w13"
-    },
-    {
-     "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w27"
+     "at": "w1"
     }
    ],
    "life": [
@@ -687,42 +1367,14 @@
    "shots": [
     {
      "at": "w1",
-     "on": "trong",
+     "on": "grandma",
      "size": "close",
      "height": "chest",
      "az": 18
     },
     {
-     "at": "w7",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    },
-    {
-     "at": "w13",
+     "at": "w8",
      "on": "grandma",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w20",
-     "on": "grandma",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w27",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w34",
-     "on": "trong",
      "size": "medium",
      "height": "chest",
      "az": -22
@@ -730,41 +1382,20 @@
    ]
   },
   {
-   "text": "Tôi bỏ cuộc, chổi tre cũ lại theo tôi đi khắp phố. Nhưng truyền thuyết kể rằng, trăm năm mới có một lần... Một chiếc vương miện rơi từ bầu trời, ai bắt được sẽ đổi đời.",
+   "text": "Cả thị trấn đứng xem, từ trẻ con tới cụ già đội vương miện.",
    "set": "night_market",
    "place": {
     "trong": [
      0.5,
      -1.2,
      0
-    ],
-    "ben": [
-     -2.8,
-     -3.8,
-     0
-    ],
-    "vendor": [
-     3.2,
-     -3.6,
-     0
     ]
    },
    "do": [
     {
      "who": "trong",
-     "do": "wave",
-     "at": "w1"
-    },
-    {
-     "who": "ben",
      "do": "nod",
-     "at": "w13"
-    },
-    {
-     "who": "vendor",
-     "do": "jump",
-     "h": 2,
-     "at": "w24"
+     "at": "w1"
     }
    ],
    "life": [
@@ -780,39 +1411,27 @@
      "az": 18
     },
     {
-     "at": "w7",
+     "at": "w8",
      "on": "trong",
      "size": "medium",
      "height": "chest",
      "az": -22
-    },
+    }
+   ],
+   "props": [
     {
-     "at": "w13",
-     "on": "ben",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w18",
-     "on": "ben",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w24",
-     "on": "vendor",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w31",
-     "on": "vendor",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.3
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
     }
    ],
    "sfx": [
@@ -824,7 +1443,154 @@
    ]
   },
   {
-   "text": "Đêm nay, truyền thuyết trăm năm lại đến thị trấn này. Tôi đang quét đường thì một ánh sáng vàng rơi thẳng xuống. Tôi giơ tay bắt lấy... đó là vương miện của vị vua đầu tiên.",
+   "text": "Tôi bỏ cuộc, chổi tre cũ lại theo tôi đi khắp phố.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Nhưng truyền thuyết kể rằng, trăm năm mới có một lần...",
+   "set": "night_market",
+   "place": {
+    "ben": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w6",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Một chiếc vương miện rơi từ bầu trời, ai bắt được sẽ đổi đời.",
+   "set": "night_market",
+   "place": {
+    "vendor": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "vendor",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "vendor",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w8",
+     "on": "vendor",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.9
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Đêm nay, truyền thuyết trăm năm lại đến thị trấn này.",
    "set": "night_market",
    "place": {
     "lily": [
@@ -843,17 +1609,6 @@
      "who": "lily",
      "do": "eat",
      "at": "w1"
-    },
-    {
-     "who": "trong",
-     "do": "nod",
-     "at": "w12"
-    },
-    {
-     "who": "trong",
-     "do": "jump",
-     "h": 2,
-     "at": "w24"
     }
    ],
    "life": [
@@ -874,54 +1629,16 @@
      "size": "medium",
      "height": "chest",
      "az": -22
-    },
-    {
-     "at": "w12",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w18",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w24",
-     "on": "trong",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w31",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
     }
    ]
   },
   {
-   "text": "Nặng trĩu, lấp lánh, và vừa khít đầu tôi một cách lạ kỳ. Cả thị trấn nín thở nhìn tôi, không ai nói một lời nào. Thị trưởng tháo ba chiếc vương miện xuống, cúi đầu trước tôi.",
+   "text": "Tôi đang quét đường thì một ánh sáng vàng rơi thẳng xuống.",
    "set": "night_market",
    "place": {
     "trong": [
      0.5,
      -1.2,
-     0
-    ],
-    "lily": [
-     -2.8,
-     -3.8,
-     0
-    ],
-    "mayor": [
-     3.2,
-     -3.6,
      0
     ]
    },
@@ -930,17 +1647,6 @@
      "who": "trong",
      "do": "wave",
      "at": "w1"
-    },
-    {
-     "who": "lily",
-     "do": "eat",
-     "at": "w14"
-    },
-    {
-     "who": "mayor",
-     "do": "jump",
-     "h": 2,
-     "at": "w27"
     }
    ],
    "life": [
@@ -958,34 +1664,6 @@
     {
      "at": "w7",
      "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -22
-    },
-    {
-     "at": "w14",
-     "on": "lily",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
-    {
-     "at": "w20",
-     "on": "lily",
-     "size": "close",
-     "height": "chest",
-     "az": 22
-    },
-    {
-     "at": "w27",
-     "on": "mayor",
-     "size": "close",
-     "height": "chest",
-     "az": 18
-    },
-    {
-     "at": "w33",
-     "on": "mayor",
      "size": "medium",
      "height": "chest",
      "az": -22
@@ -993,7 +1671,215 @@
    ]
   },
   {
-   "text": "Con chó cũng dừng lại, ngoan ngoãn đội lại vương miện vàng. Hóa ra, vương miện trăm năm chỉ chọn người chưa từng có vương miện. Giờ tôi có hai lựa chọn, và chính thị trấn này phải chọn cùng tôi.",
+   "text": "Tôi giơ tay bắt lấy... đó là vương miện của vị vua đầu tiên.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w8",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.3
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Nặng trĩu, lấp lánh, và vừa khít đầu tôi một cách lạ kỳ.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Cả thị trấn nín thở nhìn tôi, không ai nói một lời nào.",
+   "set": "night_market",
+   "place": {
+    "lily": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "eat",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ]
+  },
+  {
+   "text": "Thị trưởng tháo ba chiếc vương miện xuống, cúi đầu trước tôi.",
+   "set": "night_market",
+   "place": {
+    "mayor": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.9
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Con chó cũng dừng lại, ngoan ngoãn đội lại vương miện vàng.",
    "set": "night_market",
    "place": {
     "ben": [
@@ -1001,33 +1887,17 @@
      -1.2,
      0
     ],
-    "vendor": [
+    "trong": [
      -2.8,
      -3.8,
-     0
-    ],
-    "trong": [
-     3.2,
-     -3.6,
      0
     ]
    },
    "do": [
     {
      "who": "ben",
-     "do": "jump",
-     "h": 2,
+     "do": "nod",
      "at": "w1"
-    },
-    {
-     "who": "vendor",
-     "do": "sleep",
-     "at": "w13"
-    },
-    {
-     "who": "trong",
-     "do": "point",
-     "at": "w27"
     }
    ],
    "life": [
@@ -1048,30 +1918,115 @@
      "size": "medium",
      "height": "chest",
      "az": -22
-    },
+    }
+   ],
+   "props": [
     {
-     "at": "w13",
-     "on": "vendor",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.9
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ]
+  },
+  {
+   "text": "Hóa ra, vương miện trăm năm chỉ chọn người chưa từng có vương miện.",
+   "set": "night_market",
+   "place": {
+    "vendor": [
+     0.5,
+     -1.2,
+     0
+    ],
+    "trong": [
+     -2.8,
+     -3.8,
+     0
+    ]
+   },
+   "do": [
     {
-     "at": "w20",
+     "who": "vendor",
+     "do": "sleep",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
      "on": "vendor",
      "size": "close",
      "height": "chest",
-     "az": 22
+     "az": 18
     },
     {
-     "at": "w27",
+     "at": "w8",
+     "on": "vendor",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
+   ],
+   "props": [
+    {
+     "name": "vuong_mien",
+     "pos": [
+      0.5,
+      -1.2,
+      5.9
+     ],
+     "size": [
+      1.1,
+      1.1,
+      0.45
+     ],
+     "color": "#ffd54a"
+    }
+   ]
+  },
+  {
+   "text": "Giờ tôi có hai lựa chọn, và chính thị trấn này phải chọn cùng tôi.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "trong",
+     "do": "point",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w1",
      "on": "trong",
      "size": "close",
      "height": "chest",
      "az": 18
     },
     {
-     "at": "w34",
+     "at": "w8",
      "on": "trong",
      "size": "medium",
      "height": "chest",
@@ -1087,7 +2042,7 @@
    ]
   },
   {
-   "text": "A: Đội lên làm vua... B: Đặt lên tượng đài, để mọi đứa trẻ đều được đội? Các bạn chọn A hay B? Bình luận ngay bên dưới cho tôi biết.",
+   "text": "A: Đội lên làm vua... B: Đặt lên tượng đài, để mọi đứa trẻ đều được đội?",
    "set": "night_market",
    "place": {
     "mia": [
@@ -1106,12 +2061,6 @@
      "who": "mia",
      "do": "wave",
      "at": "w1"
-    },
-    {
-     "who": "trong",
-     "do": "give",
-     "at": "w18",
-     "to": "mia"
     }
    ],
    "life": [
@@ -1132,20 +2081,45 @@
      "size": "medium",
      "height": "chest",
      "az": -22
-    },
+    }
+   ]
+  },
+  {
+   "text": "Các bạn chọn A hay B? Bình luận ngay bên dưới cho tôi biết.",
+   "set": "night_market",
+   "place": {
+    "trong": [
+     0.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
     {
-     "at": "w18",
-     "on": "trong",
-     "size": "medium",
-     "height": "chest",
-     "az": -18
-    },
+     "who": "trong",
+     "do": "give",
+     "at": "w1",
+     "to": "trong"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
     {
-     "at": "w25",
+     "at": "w1",
      "on": "trong",
      "size": "close",
      "height": "chest",
-     "az": 22
+     "az": 18
+    },
+    {
+     "at": "w8",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
     }
    ]
   }
