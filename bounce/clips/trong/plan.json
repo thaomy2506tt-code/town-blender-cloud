@@ -45,13 +45,19 @@
     },
     {
      "who": "pip",
+     "do": "face",
+     "face": "sad",
+     "at": "w1"
+    },
+    {
+     "who": "pip",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -218,13 +224,19 @@
    "do": [
     {
      "who": "pip",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "pip",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -461,13 +473,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -655,13 +673,19 @@
    "do": [
     {
      "who": "lily",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "lily",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -842,13 +866,19 @@
    "do": [
     {
      "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
      "do": "point",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -1029,13 +1059,19 @@
    "do": [
     {
      "who": "mayor",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "mayor",
      "do": "point",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -1223,13 +1259,19 @@
    "do": [
     {
      "who": "pip",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "pip",
      "do": "point",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -1466,13 +1508,19 @@
    "do": [
     {
      "who": "mom",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -1653,13 +1701,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -1847,13 +1901,19 @@
    "do": [
     {
      "who": "ben",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
      "do": "eat",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -2045,8 +2105,8 @@
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -2168,8 +2228,8 @@
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -2287,13 +2347,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -2474,13 +2540,19 @@
    "do": [
     {
      "who": "ben",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -2661,13 +2733,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -2855,13 +2933,19 @@
    "do": [
     {
      "who": "lily",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "lily",
      "do": "sleep",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -2972,13 +3056,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -3159,13 +3249,19 @@
    "do": [
     {
      "who": "ben",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
      "do": "sleep",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -3283,13 +3379,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -3470,13 +3572,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -3657,13 +3765,19 @@
    "do": [
     {
      "who": "mia",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -3851,13 +3965,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -4038,13 +4158,19 @@
    "do": [
     {
      "who": "grandma",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "grandma",
      "do": "hop",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -4155,13 +4281,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -4349,13 +4481,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -4536,13 +4674,19 @@
    "do": [
     {
      "who": "ben",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -4723,13 +4867,19 @@
    "do": [
     {
      "who": "vendor",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "vendor",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -4917,13 +5067,19 @@
    "do": [
     {
      "who": "lily",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "lily",
      "do": "eat",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -5104,13 +5260,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -5291,13 +5453,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -5485,13 +5653,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -5672,13 +5846,19 @@
    "do": [
     {
      "who": "lily",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "lily",
      "do": "eat",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -5859,13 +6039,19 @@
    "do": [
     {
      "who": "mayor",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "mayor",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -6053,13 +6239,19 @@
    "do": [
     {
      "who": "ben",
+     "do": "face",
+     "face": "sad",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
      "do": "nod",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -6240,13 +6432,19 @@
    "do": [
     {
      "who": "vendor",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "vendor",
      "do": "sleep",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -6357,13 +6555,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "point",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -6551,13 +6755,19 @@
    "do": [
     {
      "who": "mia",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
      "do": "wave",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
@@ -6738,13 +6948,19 @@
    "do": [
     {
      "who": "trong",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
      "do": "point",
      "at": "w1"
     }
    ],
    "life": [
-    1,
-    1
+    0,
+    0
    ],
    "shots": [
     {
