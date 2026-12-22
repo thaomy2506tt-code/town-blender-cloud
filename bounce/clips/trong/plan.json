@@ -1,10 +1,14 @@
 {
  "cast": {
   "trong": "trong",
+  "mom": "mom",
+  "teacher": "teacher",
+  "mayor": "mayor",
+  "grandma": "grandma",
+  "principal": "principal",
   "vendor": "vendor",
   "mia": "mia",
   "ben": "ben",
-  "mayor": "mayor",
   "lily": "lily"
  },
  "beats": [
@@ -12,25 +16,20 @@
    "text": "Ở thị trấn này, ai sinh ra cũng được đội một chiếc vương miện. Em bé vừa lọt lòng, vương miện đã chờ sẵn trên đầu. Ngay cả con chó trong thị trấn cũng có vương miện riêng.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "mia": [
      0.5,
      -1.2,
      0
     ],
-    "vendor": [
-     -2.0,
-     -4.6,
-     0
-    ],
-    "mia": [
-     4.0,
-     -3.4,
+    "trong": [
+     -2.8,
+     -3.8,
      0
     ]
    },
    "do": [
     {
-     "who": "vendor",
+     "who": "trong",
      "do": "run",
      "to": [
       0,
@@ -39,47 +38,165 @@
      "at": "w0"
     },
     {
-     "who": "mia",
+     "who": "trong",
      "do": "jump",
      "h": 3,
      "at": "w2"
     },
     {
+     "who": "mia",
+     "do": "jump",
+     "h": 2,
+     "at": "w1"
+    },
+    {
      "who": "trong",
-     "do": "face",
-     "face": "shock",
-     "at": "w3"
+     "do": "jump",
+     "h": 2,
+     "at": "w15"
+    },
+    {
+     "who": "trong",
+     "do": "jump",
+     "h": 2,
+     "at": "w27"
     }
    ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w8",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w15",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w21",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w27",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w33",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
    "text": "Chưa có vương miện, bạn không được vào trường, không được đi làm. Cửa hàng, xe buýt, rạp phim đều treo biển: Cấm đầu trần. Thị trưởng có hẳn ba chiếc, thay nhau mỗi ngày trong tuần.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "lily": [
      0.5,
      -1.2,
      0
     ],
     "mia": [
-     4.0,
-     -3.4,
+     -2.8,
+     -3.8,
      0
     ],
-    "ben": [
-     -4.0,
-     -3.2,
+    "mayor": [
+     3.2,
+     -3.6,
      0
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "lily",
+     "do": "jump",
+     "h": 2,
+     "at": "w1"
+    },
+    {
+     "who": "mia",
+     "do": "give",
+     "at": "w14",
+     "to": "lily"
+    },
+    {
+     "who": "mayor",
+     "do": "point",
+     "at": "w26"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w14",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w20",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w26",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w32",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
@@ -91,21 +208,77 @@
      -1.2,
      0
     ],
-    "ben": [
-     -4.0,
-     -3.2,
+    "mom": [
+     -2.8,
+     -3.8,
      0
-    ],
-    "mayor": [
-     3.2,
-     -4.8,
-     25
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "trong",
+     "do": "give",
+     "at": "w1",
+     "to": "mom"
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w14"
+    },
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w25"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w14",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w19",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w25",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w31",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ],
    "sfx": [
     [
@@ -119,60 +292,98 @@
    "text": "Ở thị trấn này, đầu trần là điều đáng xấu hổ nhất. Tôi đi học, ngồi cuối lớp, đội chiếc mũ rách của bà. Thầy giáo không dám gọi tôi trả bài, sợ cả lớp cười.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "ben": [
      0.5,
      -1.2,
      0
     ],
-    "mayor": [
-     3.2,
-     -4.8,
-     25
+    "trong": [
+     -2.8,
+     -3.8,
+     0
     ],
-    "lily": [
-     -3.2,
-     -4.6,
-     -25
+    "teacher": [
+     3.2,
+     -3.6,
+     0
     ]
    },
    "do": [
     {
-     "who": "mayor",
-     "do": "wave",
-     "at": "w2"
+     "who": "ben",
+     "do": "eat",
+     "at": "w1"
     },
     {
      "who": "trong",
      "do": "face",
      "face": "happy",
-     "at": "w6"
-    },
-    {
-     "who": "lily",
-     "do": "point",
-     "at": "w14"
+     "at": "w13"
     },
     {
      "who": "trong",
+     "do": "sit",
+     "at": "w13"
+    },
+    {
+     "who": "teacher",
      "do": "face",
-     "face": "neutral",
-     "at": "w18"
+     "face": "happy",
+     "at": "w25"
     },
     {
-     "who": "trong",
-     "do": "nod",
-     "at": "w26"
-    },
-    {
-     "who": "trong",
-     "do": "face",
-     "face": "sad",
-     "at": "w30"
+     "who": "teacher",
+     "do": "sit",
+     "at": "w25"
     }
    ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w13",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w19",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w25",
+     "on": "teacher",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w31",
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
@@ -184,47 +395,165 @@
      -1.2,
      0
     ],
-    "lily": [
-     -3.2,
-     -4.6,
-     -25
-    ],
-    "vendor": [
-     -2.0,
-     -4.6,
+    "ben": [
+     -2.8,
+     -3.8,
      0
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
+     "do": "hug",
+     "at": "w14",
+     "to": "trong"
+    },
+    {
+     "who": "trong",
+     "do": "jump",
+     "h": 2,
+     "at": "w28"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w14",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w21",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w28",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w33",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
    "text": "Người ta bảo, chỉ cần có vương miện, đời sẽ khác ngay. Cách đầu tiên: tôi dành dụm tiền mua một chiếc vương miện nhỏ. Chủ tiệm lắc đầu: Tiệm chỉ bán cho người đã có vương miện.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "lily": [
      0.5,
      -1.2,
      0
     ],
-    "vendor": [
-     -2.0,
-     -4.6,
+    "trong": [
+     -2.8,
+     -3.8,
      0
     ],
-    "mia": [
-     4.0,
-     -3.4,
+    "ben": [
+     3.2,
+     -3.6,
      0
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "lily",
+     "do": "sleep",
+     "at": "w1"
+    },
+    {
+     "who": "trong",
+     "do": "jump",
+     "h": 2,
+     "at": "w13"
+    },
+    {
+     "who": "ben",
+     "do": "sleep",
+     "at": "w26"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w13",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w19",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w26",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w32",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ],
    "sfx": [
     [
@@ -244,54 +573,77 @@
      0
     ],
     "mia": [
-     4.0,
-     -3.4,
-     0
-    ],
-    "ben": [
-     -4.0,
-     -3.2,
+     -2.8,
+     -3.8,
      0
     ]
    },
    "do": [
     {
-     "who": "mia",
-     "do": "wave",
-     "at": "w2"
-    },
-    {
      "who": "trong",
-     "do": "face",
-     "face": "shock",
-     "at": "w6"
-    },
-    {
-     "who": "ben",
-     "do": "point",
-     "at": "w15"
-    },
-    {
-     "who": "trong",
-     "do": "face",
-     "face": "worried",
-     "at": "w19"
+     "do": "jump",
+     "h": 2,
+     "at": "w1"
     },
     {
      "who": "trong",
      "do": "nod",
-     "at": "w25"
+     "at": "w14"
     },
     {
-     "who": "trong",
-     "do": "face",
-     "face": "happy",
-     "at": "w29"
+     "who": "mia",
+     "do": "jump",
+     "h": 2,
+     "at": "w24"
     }
    ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w14",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w19",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w24",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w31",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
@@ -303,21 +655,78 @@
      -1.2,
      0
     ],
-    "ben": [
-     -4.0,
-     -3.2,
+    "grandma": [
+     -2.8,
+     -3.8,
      0
-    ],
-    "mayor": [
-     3.2,
-     -4.8,
-     25
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "trong",
+     "do": "jump",
+     "h": 2,
+     "at": "w1"
+    },
+    {
+     "who": "grandma",
+     "do": "hop",
+     "at": "w13"
+    },
+    {
+     "who": "trong",
+     "do": "jump",
+     "h": 2,
+     "at": "w27"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w13",
+     "on": "grandma",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w20",
+     "on": "grandma",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w27",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w34",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
@@ -329,21 +738,82 @@
      -1.2,
      0
     ],
-    "mayor": [
-     3.2,
-     -4.8,
-     25
+    "ben": [
+     -2.8,
+     -3.8,
+     0
     ],
-    "lily": [
-     -3.2,
-     -4.6,
-     -25
+    "vendor": [
+     3.2,
+     -3.6,
+     0
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
+     "do": "nod",
+     "at": "w13"
+    },
+    {
+     "who": "vendor",
+     "do": "jump",
+     "h": 2,
+     "at": "w24"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w13",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w18",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w24",
+     "on": "vendor",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w31",
+     "on": "vendor",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ],
    "sfx": [
     [
@@ -357,73 +827,82 @@
    "text": "Đêm nay, truyền thuyết trăm năm lại đến thị trấn này. Tôi đang quét đường thì một ánh sáng vàng rơi thẳng xuống. Tôi giơ tay bắt lấy... đó là vương miện của vị vua đầu tiên.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "lily": [
      0.5,
      -1.2,
      0
     ],
-    "lily": [
-     -3.2,
-     -4.6,
-     -25
-    ],
-    "vendor": [
-     -2.0,
-     -4.6,
+    "trong": [
+     -2.8,
+     -3.8,
      0
     ]
    },
    "do": [
     {
      "who": "lily",
-     "do": "wave",
-     "at": "w2"
-    },
-    {
-     "who": "trong",
-     "do": "face",
-     "face": "neutral",
-     "at": "w6"
-    },
-    {
-     "who": "vendor",
-     "do": "point",
-     "at": "w13"
-    },
-    {
-     "who": "trong",
-     "do": "face",
-     "face": "sad",
-     "at": "w17"
-    },
-    {
-     "who": "trong",
-     "do": "jump",
-     "h": 4,
-     "at": "w13"
+     "do": "eat",
+     "at": "w1"
     },
     {
      "who": "trong",
      "do": "nod",
-     "at": "w25"
+     "at": "w12"
     },
     {
      "who": "trong",
-     "do": "face",
-     "face": "shock",
-     "at": "w29"
+     "do": "jump",
+     "h": 2,
+     "at": "w24"
     }
    ],
    "life": [
     1,
     1
    ],
-   "sfx": [
-    [
-     "sparkle",
-     "w2",
-     0.7
-    ]
+   "shots": [
+    {
+     "at": "w1",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w6",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w12",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w18",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w24",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w31",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
@@ -435,47 +914,169 @@
      -1.2,
      0
     ],
-    "vendor": [
-     -2.0,
-     -4.6,
+    "lily": [
+     -2.8,
+     -3.8,
      0
     ],
-    "mia": [
-     4.0,
-     -3.4,
+    "mayor": [
+     3.2,
+     -3.6,
      0
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "trong",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "lily",
+     "do": "eat",
+     "at": "w14"
+    },
+    {
+     "who": "mayor",
+     "do": "jump",
+     "h": 2,
+     "at": "w27"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w14",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w20",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w27",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w33",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ]
   },
   {
    "text": "Con chó cũng dừng lại, ngoan ngoãn đội lại vương miện vàng. Hóa ra, vương miện trăm năm chỉ chọn người chưa từng có vương miện. Giờ tôi có hai lựa chọn, và chính thị trấn này phải chọn cùng tôi.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "ben": [
      0.5,
      -1.2,
      0
     ],
-    "mia": [
-     4.0,
-     -3.4,
+    "vendor": [
+     -2.8,
+     -3.8,
      0
     ],
-    "ben": [
-     -4.0,
-     -3.2,
+    "trong": [
+     3.2,
+     -3.6,
      0
     ]
    },
-   "do": [],
+   "do": [
+    {
+     "who": "ben",
+     "do": "jump",
+     "h": 2,
+     "at": "w1"
+    },
+    {
+     "who": "vendor",
+     "do": "sleep",
+     "at": "w13"
+    },
+    {
+     "who": "trong",
+     "do": "point",
+     "at": "w27"
+    }
+   ],
    "life": [
     1,
     1
+   ],
+   "shots": [
+    {
+     "at": "w1",
+     "on": "ben",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w7",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w13",
+     "on": "vendor",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w20",
+     "on": "vendor",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w27",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w34",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    }
    ],
    "sfx": [
     [
@@ -489,56 +1090,63 @@
    "text": "A: Đội lên làm vua... B: Đặt lên tượng đài, để mọi đứa trẻ đều được đội? Các bạn chọn A hay B? Bình luận ngay bên dưới cho tôi biết.",
    "set": "night_market",
    "place": {
-    "trong": [
+    "mia": [
      0.5,
      -1.2,
      0
     ],
-    "ben": [
-     -4.0,
-     -3.2,
+    "trong": [
+     -2.8,
+     -3.8,
      0
-    ],
-    "mayor": [
-     3.2,
-     -4.8,
-     25
     ]
    },
    "do": [
     {
-     "who": "ben",
+     "who": "mia",
      "do": "wave",
-     "at": "w2"
+     "at": "w1"
     },
     {
      "who": "trong",
-     "do": "face",
-     "face": "worried",
-     "at": "w6"
-    },
-    {
-     "who": "mayor",
-     "do": "point",
-     "at": "w19"
-    },
-    {
-     "who": "trong",
-     "do": "face",
-     "face": "happy",
-     "at": "w23"
+     "do": "give",
+     "at": "w18",
+     "to": "mia"
     }
    ],
    "life": [
     1,
     1
    ],
-   "sfx": [
-    [
-     "sparkle",
-     "w2",
-     0.7
-    ]
+   "shots": [
+    {
+     "at": "w1",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w9",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w18",
+     "on": "trong",
+     "size": "medium",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w25",
+     "on": "trong",
+     "size": "close",
+     "height": "chest",
+     "az": 22
+    }
    ]
   }
  ]
