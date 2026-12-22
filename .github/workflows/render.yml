@@ -23,6 +23,11 @@ on:
         required: false
         default: "8"
         type: string
+      segments:
+        description: "Tùy chọn: chỉ render các cảnh này (vd 3,7). Trống = tất cả"
+        required: false
+        default: ""
+        type: string
       clip:
         description: "Tên clip trong bounce/clips/<tên>"
         required: true
@@ -96,6 +101,7 @@ jobs:
         env:
           SHARDS: ${{ inputs.shards }}
           CLIP: ${{ inputs.clip }}
+          SEGMENTS: ${{ inputs.segments }}
         run: |
           python3 - << 'PY' >> "$GITHUB_OUTPUT"
           import importlib.util, json, os
@@ -104,10 +110,15 @@ jobs:
           m = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(m)
           n = len(m.SEGMENTS)
-          k = max(1, min(int(os.environ["SHARDS"]), n))
-          size = -(-n // k)
-          groups = [",".join(str(i) for i in range(a, min(a + size, n))) for a in range(0, n, size)]
-          print(f"segments={n}")
+          only = os.environ.get("SEGMENTS", "").strip()
+          idx = [s.strip() for s in only.split(",") if s.strip()] if only else [str(i) for i in range(n)]
+          bad = [s for s in idx if not s.isdigit() or int(s) >= n]
+          if bad:
+              raise SystemExit(f"bad segments {bad} (clip has {n})")
+          k = max(1, min(int(os.environ["SHARDS"]), len(idx)))
+          size = -(-len(idx) // k)
+          groups = [",".join(idx[a:a + size]) for a in range(0, len(idx), size)]
+          print(f"segments={n} rendering={len(idx)}")
           print("shards=" + json.dumps(groups))
           PY
 
@@ -177,21 +188,23 @@ jobs:
         run: pip install -r requirements.txt
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download segs from previous runs
+        if: inputs.source_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in $(echo "${{ inputs.source_run }}" | tr ',' ' '); do
+            for a in $(gh api "repos/${{ github.repository }}/actions/runs/$run/artifacts" --jq '.artifacts[].name' | grep '^segs-'); do
+              echo "downloading $a from run $run"
+              gh run download "$run" -n "$a" -D "bounce/clips/${{ inputs.clip }}/segs"
+            done
+          done
       - uses: actions/download-artifact@v4
         if: inputs.action != 'post_only'
         with:
           pattern: segs-*
           path: bounce/clips/${{ inputs.clip }}/segs
           merge-multiple: true
-      - name: Download segs from previous run
-        if: inputs.action == 'post_only'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for a in $(gh api "repos/${{ github.repository }}/actions/runs/${{ inputs.source_run }}/artifacts" --jq '.artifacts[].name' | grep '^segs-'); do
-            echo "downloading $a"
-            gh run download "${{ inputs.source_run }}" -n "$a" -D "bounce/clips/${{ inputs.clip }}/segs"
-          done
       - name: Normalize segs layout
         run: |
           cd "bounce/clips/${{ inputs.clip }}"
