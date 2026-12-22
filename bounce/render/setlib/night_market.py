@@ -56,9 +56,54 @@ def build(rng, lk):
                    0.28, 0.12, 0.75, col, sides=7, rot=a)
     # a spare crate on the ground, clear of the stage centre
     B.box((-9.5, -5.5, 1.0), (2.6, 2.2, 2.0), crate)
+    # a pastel shop street behind the stall: depth and life around the market
+    glow_win = emit_mat("nm_window", "#ffd98c", 1.6)
+    shop_cols = ["#e8a0a8", "#a8d8c8", "#f2d49b", "#9fb8e8", "#d8a8e8"]
+    for k, col in enumerate(shop_cols):
+        x = -24 + k * 12
+        sm = mat("nm_shop%d" % k, col, 0.8)
+        B.box((x, -16, 7), (11, 4, 14), sm)                     # shop body
+        B.box((x, -13.9, 7.5), (7.5, 0.12, 7.5), darkwood)      # window frame band
+        B.box((x, -13.85, 3.2), (3.0, 0.1, 2.4), glow_win)      # lit window
+        B.box((x, -13.85, 8.6), (3.0, 0.1, 2.0), glow_win)
+        B.box((x, -13.2, 10.4), (8.6, 1.8, 0.35), red if k % 2 else white)   # small awning
+    B.box((0, -11.5, 0.1), (80, 3.0, 0.2), concrete_mat("nm_walk", "#8b939c", rough=0.9))   # sidewalk
+    # street furniture
+    for x in (-10.0, 0.0, 10.0):
+        B.box((x, -6.2, 0.6), (0.25, 0.25, 1.2), darkwood)      # bollards
+    B.box((-8.0, -2.0, 1.0), (1.2, 1.2, 2.0), crate)            # spare basket
+    B.box((9.0, -1.0, 1.0), (1.4, 1.4, 2.0), crate)
     B.build()
 
     K.text("RAU MUONG 1 DONG\nCA CHUA 2 DONG\nHANH 1 DONG", (0, -8.7, 6.4), 1.0, "#f2f2e8", emit=0.0)
+
+    # a second stall down the street for depth, and lanterns over the road
+    B2 = Batch("nm_stall2")
+    B2.box((14.5, -8.5, 3.0), (9, 1.6, 6), wood)
+    B2.box((14.5, -9.2, 3.0), (9.4, 0.2, 6.4), darkwood)
+    for x in (10.5, 18.5):
+        B2.box((x, -7.6, 7.5), (0.4, 0.4, 15), darkwood)
+    for i in range(8):
+        x = 10.7 + (i + 0.5) * (7.6 / 8)
+        B2.box((x, -7.0, 10.8), (7.6 / 8 + 0.03, 7.5, 0.26), red if i % 2 else white)
+    for i in range(4):
+        B2.box((11 + i * 2.2, -6.3, 9.6), (0.38, 0.38, 0.38), glow)
+    B2.build()
+    B3 = Batch("nm_lanterns")
+    cols = [red, orange, glow]
+    for i in range(9):
+        B3.box((-16 + i * 4, 2.5, 13.5 + (i % 3) * 0.5), (0.9, 0.9, 1.1), cols[i % 3])
+    B3.build()
     # street lamps give the night scene readable faces
     for x in (-13, 13):
         K.place("lamp", (x, 5.0, 0.05), yaw=180, scale=0.95, occ=True)
+    # string lights over the stage: two poles and a sagging wire of bulbs
+    B4 = Batch("nm_stringlights")
+    for px in (-10.0, 10.0):
+        B4.box((px, -4.0, 4.5), (0.3, 0.3, 9.0), darkwood)
+    for i in range(11):
+        x = -9.0 + i * 1.8
+        u = i / 10.0
+        z = 9.0 - 0.9 * (1 - (2 * u - 1) ** 2)
+        B4.box((x, -4.0, z), (0.28, 0.28, 0.28), glow)
+    B4.build()
