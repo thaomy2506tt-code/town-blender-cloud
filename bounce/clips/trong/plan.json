@@ -57,7 +57,7 @@
     {
      "at": "w1",
      "on": "pip",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 18,
      "world_az": true
@@ -174,7 +174,7 @@
     {
      "at": "w1",
      "on": "pip",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 18,
      "world_az": true
@@ -408,9 +408,8 @@
    "do": [
     {
      "who": "mia",
-     "do": "give",
-     "at": "w1",
-     "to": "trong"
+     "do": "point",
+     "at": "w1"
     }
    ],
    "life": [
@@ -506,9 +505,8 @@
    "do": [
     {
      "who": "pip",
-     "do": "give",
-     "at": "w1",
-     "to": "trong"
+     "do": "point",
+     "at": "w1"
     }
    ],
    "life": [
@@ -519,7 +517,7 @@
     {
      "at": "w1",
      "on": "pip",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 18,
      "world_az": true
@@ -906,9 +904,8 @@
    "do": [
     {
      "who": "ben",
-     "do": "hug",
-     "at": "w1",
-     "to": "trong"
+     "do": "wave",
+     "at": "w1"
     }
    ],
    "life": [
@@ -1020,7 +1017,7 @@
    "do": [
     {
      "who": "lily",
-     "do": "sleep",
+     "do": "nod",
      "at": "w1"
     }
    ],
@@ -1142,7 +1139,7 @@
    "do": [
     {
      "who": "ben",
-     "do": "sleep",
+     "do": "nod",
      "at": "w1"
     }
    ],
@@ -2093,7 +2090,7 @@
    "do": [
     {
      "who": "vendor",
-     "do": "sleep",
+     "do": "nod",
      "at": "w1"
     }
    ],
@@ -2251,9 +2248,8 @@
    "do": [
     {
      "who": "trong",
-     "do": "give",
-     "at": "w1",
-     "to": "mia"
+     "do": "point",
+     "at": "w1"
     }
    ],
    "life": [
