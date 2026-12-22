@@ -951,12 +951,29 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
             C.kick(sh, fall[0])
             continue
         size, height, az = AUTO[(i * 3 + k) % len(AUTO)]
+        az = max(-60, min(60, az))                   # never shoot from behind the cast
         subj = walker or (group if len(group) > 1 and size != "close" else (group[0] if group else None))
         if subj is None:
             continue
         hook = i == 0 and k == 0
-        sh = C.shot(S, c, subj, size="medium" if hook else size, height=height, az=az,
-                    move="push", amount=0.45 if hook else 0.25, follow=bool(walker))
+        cands = [subj]
+        if not walker and not isinstance(subj, list) and len(group) > 1:
+            cands += [x for x in group if x is not subj]
+        sh = None
+        for cand in cands:
+            others = [x for x in group if x is not cand and not (isinstance(cand, list) and x in cand)]
+            for daz in (az, -az, 0, 45, -45, 70, -70):   # widen the search until the lens is clear
+                sh = C.shot(S, c, cand, size="medium" if hook else size, height=height, az=daz,
+                            move="push", amount=0.45 if hook else 0.25, follow=bool(walker))
+                if not others or not _blocked(S, c, others):
+                    break
+                S.cuts.pop()
+                sh = None
+            if sh is not None:
+                break
+        if sh is None:
+            sh = C.shot(S, c, subj, size="medium" if hook else size, height=height, az=az,
+                        move="push", amount=0.45 if hook else 0.25, follow=bool(walker))
         r = next((t for t, a in reactions if c <= t < c + 1.0), None)
         if r is not None:
             C.punch(sh, r, 0.13)
