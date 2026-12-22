@@ -951,7 +951,7 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
             C.kick(sh, fall[0])
             continue
         size, height, az = AUTO[(i * 3 + k) % len(AUTO)]
-        az = max(-60, min(60, az))                   # never shoot from behind the cast
+        az = max(-10, min(60, az))                   # the night-market stage is in front (+y): never shoot from behind it
         subj = walker or (group if len(group) > 1 and size != "close" else (group[0] if group else None))
         if subj is None:
             continue
